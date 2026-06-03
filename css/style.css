@@ -1,0 +1,483 @@
+/* ============================================================
+   style.css  –  Universal Unit Converter
+   Author   : Abdul Salam
+   Stack    : Pure CSS3 (No frameworks)
+   Layout   : CSS Grid + Flexbox, fully responsive
+   ============================================================ */
+
+/* ── 1. DESIGN TOKENS ── */
+:root {
+  /* Palette – warm charcoal on stone, single cobalt accent */
+  --color-bg:          #f5f4f2;
+  --color-surface:     #ffffff;
+  --color-surface-2:   #f0eeeb;
+  --color-border:      #dedad5;
+  --color-border-focus:#2563eb;
+
+  --color-text-primary:   #1a1917;
+  --color-text-secondary: #6b6560;
+  --color-text-muted:     #9e9890;
+
+  --color-accent:         #2563eb;
+  --color-accent-light:   #eff4ff;
+  --color-accent-hover:   #1d4fd8;
+
+  --color-swap-bg:        #1a1917;
+  --color-swap-text:      #f5f4f2;
+
+  /* Typography */
+  --font-sans:   'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:   'SF Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+
+  /* Radius */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+  --shadow-focus: 0 0 0 3px rgba(37,99,235,.18);
+
+  /* Transition */
+  --trans: 160ms ease;
+}
+
+/* ── 2. RESET & BASE ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+ul { list-style: none; }
+
+button, select, input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ── 3. HEADER ── */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--sp-4) var(--sp-8);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.logo-icon {
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.logo-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.header-tagline {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border-left: 1px solid var(--color-border);
+  padding-left: var(--sp-6);
+}
+
+/* ── 4. MAIN LAYOUT ── */
+.main-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  padding: var(--sp-8) var(--sp-6);
+  flex: 1;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+/* ── 5. CATEGORY NAV ── */
+.category-nav {
+  position: sticky;
+  top: var(--sp-8);
+}
+
+.nav-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--sp-3);
+  padding-left: var(--sp-3);
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.category-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background var(--trans), color var(--trans);
+}
+
+.category-btn:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary);
+}
+
+.category-btn.active {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.btn-text {
+  white-space: nowrap;
+}
+
+/* ── 6. CONVERTER SECTION ── */
+.converter-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.converter-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.converter-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.converter-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ── 7. CONVERTER CARD ── */
+.converter-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-8);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* ── 8. CONVERSION BLOCKS ── */
+.conversion-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.block-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.input-row {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: stretch;
+}
+
+/* Number input */
+.value-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: border-color var(--trans), box-shadow var(--trans), background var(--trans);
+  /* Hide browser number spinners */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.value-input::-webkit-outer-spin-button,
+.value-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.value-input:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+  background: var(--color-surface);
+}
+
+.value-input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Select wrapper + custom arrow */
+.select-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 160px;
+}
+
+.select-wrapper::after {
+  content: "▾";
+  position: absolute;
+  right: var(--sp-4);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.unit-select {
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-3) var(--sp-8) var(--sp-3) var(--sp-4);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--trans), box-shadow var(--trans);
+}
+
+.unit-select:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ── 9. SWAP BUTTON ── */
+.swap-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-2) 0;
+}
+
+.swap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-swap-bg);
+  color: var(--color-swap-text);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: transform var(--trans), background var(--trans), box-shadow var(--trans);
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.swap-btn:hover {
+  background: var(--color-accent);
+  transform: rotate(180deg);
+  box-shadow: 0 4px 12px rgba(37,99,235,.35);
+}
+
+.swap-btn:active {
+  transform: rotate(180deg) scale(.93);
+}
+
+/* ── 10. FORMULA BAR ── */
+.formula-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--color-accent-light);
+  border: 1px solid #c7d9fd;
+  border-radius: var(--radius-lg);
+  min-height: 52px;
+}
+
+.formula-icon {
+  font-size: 1rem;
+  font-family: var(--font-mono);
+  font-style: italic;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.formula-text {
+  font-size: 0.88rem;
+  color: var(--color-accent);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── 11. FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--sp-5) var(--sp-8);
+  text-align: center;
+}
+
+.site-footer p {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* ── 12. RESPONSIVE — TABLET (≤ 820px) ── */
+@media (max-width: 820px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    padding: var(--sp-5) var(--sp-4);
+    gap: var(--sp-5);
+  }
+
+  .category-nav {
+    position: static;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .category-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .category-btn {
+    flex: 1 1 calc(50% - var(--sp-2));
+    justify-content: center;
+    padding: var(--sp-3) var(--sp-4);
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .category-btn.active {
+    border-color: var(--color-accent);
+  }
+
+  .header-tagline { display: none; }
+
+  .converter-card {
+    padding: var(--sp-6) var(--sp-5);
+  }
+}
+
+/* ── 13. RESPONSIVE — MOBILE (≤ 540px) ── */
+@media (max-width: 540px) {
+  .site-header { padding: var(--sp-4); }
+
+  .main-layout { padding: var(--sp-4) var(--sp-3); }
+
+  .converter-title { font-size: 1.25rem; }
+
+  .converter-card { padding: var(--sp-5) var(--sp-4); }
+
+  .input-row {
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .select-wrapper {
+    width: 100%;
+  }
+
+  .value-input {
+    font-size: 1.2rem;
+  }
+
+  .category-btn {
+    flex: 1 1 100%;
+  }
+
+  .formula-bar { flex-wrap: wrap; }
+}

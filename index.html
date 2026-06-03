@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnitConvert</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⇄</span>
+        <span class="logo-text">UnitConvert</span>
+      </div>
+      <p class="header-tagline">Instant, accurate conversions — no frills</p>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main-layout">
+
+    <!-- SIDEBAR / CATEGORY NAV -->
+    <nav class="category-nav" aria-label="Conversion categories">
+      <p class="nav-label">Categories</p>
+      <ul class="category-list" role="list">
+        <li>
+          <button
+            class="category-btn active"
+            data-category="length"
+            aria-pressed="true"
+            aria-label="Length conversions"
+          >
+            <span class="btn-icon">📏</span>
+            <span class="btn-text">Length</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="category-btn"
+            data-category="mass"
+            aria-pressed="false"
+            aria-label="Mass and weight conversions"
+          >
+            <span class="btn-icon">⚖️</span>
+            <span class="btn-text">Mass / Weight</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="category-btn"
+            data-category="temperature"
+            aria-pressed="false"
+            aria-label="Temperature conversions"
+          >
+            <span class="btn-icon">🌡️</span>
+            <span class="btn-text">Temperature</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="category-btn"
+            data-category="digital"
+            aria-pressed="false"
+            aria-label="Digital storage conversions"
+          >
+            <span class="btn-icon">💾</span>
+            <span class="btn-text">Digital Storage</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- CONVERTER SECTION -->
+    <section class="converter-section" aria-labelledby="converter-title">
+
+      <!-- Category heading -->
+      <div class="converter-header">
+        <h1 id="converter-title" class="converter-title">Length Converter</h1>
+        <p class="converter-subtitle" id="converter-subtitle">
+          Convert between metric and imperial length units
+        </p>
+      </div>
+
+      <!-- Converter card -->
+      <div class="converter-card">
+
+        <!-- FROM block -->
+        <div class="conversion-block" id="block-from">
+          <label for="input-from" class="block-label">From</label>
+          <div class="input-row">
+            <input
+              type="number"
+              id="input-from"
+              class="value-input"
+              placeholder="0"
+              aria-label="Input value"
+              autocomplete="off"
+            />
+            <div class="select-wrapper">
+              <select id="unit-from" class="unit-select" aria-label="From unit">
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SWAP button -->
+        <div class="swap-container">
+          <button class="swap-btn" id="swap-btn" aria-label="Swap units">
+            <span class="swap-icon">⇅</span>
+          </button>
+        </div>
+
+        <!-- TO block -->
+        <div class="conversion-block" id="block-to">
+          <label for="input-to" class="block-label">To</label>
+          <div class="input-row">
+            <input
+              type="number"
+              id="input-to"
+              class="value-input"
+              placeholder="0"
+              aria-label="Result value"
+              autocomplete="off"
+            />
+            <div class="select-wrapper">
+              <select id="unit-to" class="unit-select" aria-label="To unit">
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /converter-card -->
+
+      <!-- Formula display -->
+      <div class="formula-bar" id="formula-bar" aria-live="polite">
+        <span class="formula-icon">ƒ</span>
+        <span class="formula-text" id="formula-text">Select units to see the conversion formula</span>
+      </div>
+
+    </section><!-- /converter-section -->
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <p>Built with semantic HTML5 · CSS3 · Vanilla JS (ES6+) · No frameworks</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
