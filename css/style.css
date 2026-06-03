@@ -1,13 +1,7 @@
-/* ============================================================
-   style.css  –  Universal Unit Converter
-   Author   : Abdul Salam
-   Stack    : Pure CSS3 (No frameworks)
-   Layout   : CSS Grid + Flexbox, fully responsive
-   ============================================================ */
+/* Global styles and variables  */
 
-/* ── 1. DESIGN TOKENS ── */
 :root {
-  /* Palette – warm charcoal on stone, single cobalt accent */
+ 
   --color-bg:          #f5f4f2;
   --color-surface:     #ffffff;
   --color-surface-2:   #f0eeeb;
@@ -25,11 +19,11 @@
   --color-swap-bg:        #1a1917;
   --color-swap-text:      #f5f4f2;
 
-  /* Typography */
+ 
   --font-sans:   'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-mono:   'SF Mono', 'Fira Code', 'Courier New', monospace;
 
-  /* Spacing scale */
+  
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -40,17 +34,17 @@
   --sp-10: 2.5rem;
   --sp-12: 3rem;
 
-  /* Radius */
+
   --radius-sm:  4px;
   --radius-md:  8px;
   --radius-lg:  14px;
   --radius-xl:  20px;
 
-  /* Shadow */
+  
   --shadow-card: 0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
   --shadow-focus: 0 0 0 3px rgba(37,99,235,.18);
 
-  /* Transition */
+
   --trans: 160ms ease;
 }
 
